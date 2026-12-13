@@ -27,6 +27,9 @@ Python 3.12 · Pandas · NumPy · Git
 ### Key results
 ![Top 10 municipalities by median price per m2](figures/top10_communes.png)
 ![Distribution of price per m2](figures/distribution_prix_m2.png)
+![Price per m2 by property type](figures/boxplot_type.png)
+![Price per m2 in the 5 most active municipalities](figures/boxplot_top5_communes.png)
+![Price vs surface by property type](figures/scatter_surface_prix.png)
 
 ### Data
 This project uses the official French property sales database
@@ -67,7 +70,10 @@ Python 3.12 · Pandas · NumPy · Git
 
 ### Résultats clés
 ![Top 10 des communes par prix médian au m²](figures/top10_communes.png)
-![Distribution of price per m2](figures/distribution_prix_m2.png)
+![Distribution du prix au m²](figures/distribution_prix_m2.png)
+![Prix au m² par type de bien](figures/boxplot_type.png)
+![Prix au m² dans les 5 communes les plus actives](figures/boxplot_top5_communes.png)
+![Prix selon la surface, par type de bien](figures/scatter_surface_prix.png)
 
 ### Données
 Ce projet utilise la base officielle des ventes immobilières françaises
