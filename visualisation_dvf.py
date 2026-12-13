@@ -62,8 +62,9 @@ plt.title("Price per m2 by type local")
 plt.xlabel("Type local")
 plt.ylabel("Price per m2(€)")
 
+plt.tight_layout()
+plt.savefig("figures/boxplot_type.png")
 plt.show()
-
 
 top5 = logements["nom_commune"].value_counts().head(5).index
 print(top5)
@@ -83,4 +84,29 @@ plt.tight_layout()
 plt.savefig("figures/boxplot_top5_communes.png")
 
 plt.show()
+
+# scatterplot
+
+plt.figure(figsize=(8, 5))
+
+sns.scatterplot(data=logements, x="surface_reelle_bati", y="valeur_fonciere", hue="type_local", alpha=0.1, s=10)
+
+plt.title("Price VS Surface by property type")
+plt.xlabel("Surface m2")
+plt.ylabel("Price (€)")
+
+plt.xlim(0, 300)          # zoom on surfaces from 0 to 300 m2
+plt.ylim(0, 2000000)      # price 0 to 2 millions €
+
+plt.tight_layout()
+plt.savefig("figures/scatter_surface_prix.png")
+
+plt.show()
+
+
+
+
+
+
+
 
