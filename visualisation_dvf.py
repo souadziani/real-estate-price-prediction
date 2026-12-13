@@ -2,7 +2,9 @@ import sqlite3
 
 import matplotlib.pyplot as plt
 
-import pandas as pd 
+import pandas as pd
+
+import plotly.express as px
 
 import seaborn as sns
 
@@ -103,6 +105,27 @@ plt.savefig("figures/scatter_surface_prix.png")
 
 plt.show()
 
+# Interactive charts with Plotly
+
+fig = px.scatter(
+    logements,
+    x="surface_reelle_bati",
+    y="valeur_fonciere",
+    color="type_local",
+    opacity=0.3,
+    hover_data={"nom_commune": True, "nombre_pieces_principales": True, "prix_m2": ":.0f"}, # 0 decimal places
+    title="Price vs Surface -- Haute-Savoie",
+    labels={"surface_reelle_bati": "Surface (m2)",
+    "valeur_fonciere": "Price (€)",
+    "nom_commune": "Municipality",
+    "nombre_pieces_principales": "Rooms",
+    "prix_m2": "Price per m2 (€)",
+    "type_local": "Property type"},
+
+)
+fig.show()
+
+fig.write_html("figures/scatter_interactif.html")
 
 
 
