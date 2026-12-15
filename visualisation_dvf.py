@@ -1,11 +1,8 @@
 import sqlite3
 
 import matplotlib.pyplot as plt
-
 import pandas as pd
-
 import plotly.express as px
-
 import seaborn as sns
 
 conn = sqlite3.connect("data/dvf.db")
