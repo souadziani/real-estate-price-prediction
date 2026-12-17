@@ -45,3 +45,29 @@ plt.tight_layout()
 plt.savefig("figures/Heatmap_Correlation.png")
 
 plt.show()
+
+
+# Probabilities
+
+# The reference point: the median price per m2 using every sale in Annecy
+annecy = logements[logements["nom_commune"] == "Annecy"]
+print(f"True median ({len(annecy)} sales): {annecy['prix_m2'].median():.0f}")
+print()
+
+# Five agents who only look at 5 sales each
+# Each seed draws a different set of sales, like a different agent
+for graine in [1, 2, 3, 4, 5]:
+    echantillon = annecy.sample(n=5, random_state=graine)
+    print(f"Agent {graine} with 5 sales: {echantillon['prix_m2'].median():.0f}")
+print()
+
+# The same five agents, but this time each one looks at 200 sales
+# If the estimates now agree with each other, sample size was the problem
+for graine in [1, 2, 3, 4, 5]:
+    echantillon = annecy.sample(n=200, random_state=graine)
+    print(f"Agent {graine} with 200 sales: {echantillon['prix_m2'].median():.0f}")
+
+# Conclusion: with 5 sales, estimates range from about 4,000 to 5,700 €/m2
+# depending on luck. With 200 sales, they all stay close to the true median
+# (5,212 €/m2). This is why only municipalities with at least 30 sales
+# are used in the rankings.
