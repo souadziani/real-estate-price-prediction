@@ -48,6 +48,16 @@ From 64,622 raw sales to about 13,278 reliable housing sales:
 An interactive version of the scatter plot is available in
 [`figures/scatter_interactif.html`](figures/scatter_interactif.html) (download it and open it in a browser).
 
+![Correlation matrix of housing features](figures/correlation_matrix.png)
+
+### Key insights
+- **Location drives prices.** The median price per m2 ranges from about 3,700 € (Annemasse) to more than 10,000 € (Chamonix).
+- **Houses and apartments have almost the same price per m2.** Houses cost more in total only because they are larger.
+- **Surface is strongly linked to total price (correlation 0.68)**, but not to price per m2 (-0.07): the remaining differences come mainly from location.
+- **Annecy is the most heterogeneous market** (coefficient of variation of 36%), as the municipality merges very different neighborhoods since 2017.
+- **Surface and number of rooms are highly correlated (0.84)**: this redundancy will be taken into account in the model.
+- **Price per m2 will not be used as a model input**, since it is computed from the price itself (data leakage).
+
 ### Data
 This project uses the official French property sales database
 **DVF (Demandes de Valeurs Foncières)**, published by the French tax administration
@@ -63,6 +73,7 @@ and place the file in a `data/` folder at the root of the project.
 pip install -r requirements.txt
 python exploration_dvf.py      # cleans the data and creates data/dvf.db
 python visualisation_dvf.py    # creates the charts in figures/
+python statistiques_dvf.py     # descriptive statistics and correlation matrix
 ```
 
 ---
@@ -112,6 +123,16 @@ De 64 622 ventes brutes à environ 13 278 ventes de logements fiables :
 Une version interactive du nuage de points est disponible dans
 [`figures/scatter_interactif.html`](figures/scatter_interactif.html) (à télécharger et ouvrir dans un navigateur).
 
+![Matrice de corrélation des caractéristiques des logements](figures/correlation_matrix.png)
+
+### Enseignements clés
+- **La localisation fait le prix.** Le prix médian au m² va d'environ 3 700 € (Annemasse) à plus de 10 000 € (Chamonix).
+- **Maisons et appartements ont presque le même prix au m².** Les maisons coûtent plus cher au total uniquement parce qu'elles sont plus grandes.
+- **La surface est fortement liée au prix total (corrélation de 0,68)**, mais pas au prix au m² (-0,07) : les écarts restants viennent surtout de la localisation.
+- **Annecy est le marché le plus hétérogène** (coefficient de variation de 36 %), car la commune regroupe depuis 2017 des quartiers très différents.
+- **Surface et nombre de pièces sont très corrélés (0,84)** : cette redondance sera prise en compte dans le modèle.
+- **Le prix au m² ne sera pas utilisé comme donnée d'entrée du modèle**, car il est calculé à partir du prix lui-même (fuite de données).
+
 ### Données
 Ce projet utilise la base officielle des ventes immobilières françaises
 **DVF (Demandes de Valeurs Foncières)**, publiée par l'administration fiscale
@@ -127,4 +148,5 @@ et placez le fichier dans un dossier `data/` à la racine du projet.
 pip install -r requirements.txt
 python exploration_dvf.py      # nettoie les données et crée data/dvf.db
 python visualisation_dvf.py    # crée les graphiques dans figures/
+python statistiques_dvf.py     # statistiques descriptives et matrice de corrélation
 ```
